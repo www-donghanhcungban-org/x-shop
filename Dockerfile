@@ -17,7 +17,7 @@
 # (cập nhật 2026-11-11); `docker pull …@sha256:5df7…` khớp cùng digest. Nâng: đổi .nvmrc + tag + digest trong CÙNG commit.
 # Không có bí mật trong image: không ARG/ENV bí mật; bí mật chỉ vào lúc chạy (env_file / kho bí mật của nền tảng).
 
-FROM node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS node-base
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS node-base
 # Tắt telemetry của công cụ ở mọi stage (PM-RISK-006, docs/ops/ENV.md §Telemetry).
 ENV MEDUSA_DISABLE_TELEMETRY=true \
     NEXT_TELEMETRY_DISABLED=1
