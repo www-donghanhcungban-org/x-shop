@@ -90,7 +90,7 @@ jobs:
           PY
       # QA-STRAT-005, FE-TEST-006: PR `fix:` phải đổi ≥ 1 file test và ghi đỏ trước/xanh sau; ngoại lệ = nhãn `fix-no-test` +
       # 'Ngoại lệ test: <lý do>'. Logic + test ở scripts/check-fix-pr.mjs (chỉ module có sẵn của Node).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: PR `fix:` đổi file test, có đỏ trước/xanh sau — `check-fix-pr.mjs`
@@ -197,7 +197,7 @@ jobs:
         with:
           fetch-depth: 0 # cần commit base và lịch sử base..head
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - id: plan
