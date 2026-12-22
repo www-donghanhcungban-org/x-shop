@@ -1,4 +1,5 @@
 import { spawn, type ChildProcess } from "node:child_process";
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { createRequire } from "node:module";
 import net from "node:net";
@@ -24,6 +25,10 @@ const { Client } = createRequire(require.resolve("@medusajs/framework"))("pg") a
 };
 
 const BACKEND_DIR = join(__dirname, "../..");
+// Không ghi cứng: release-please tăng `version` ở mỗi bản phát hành.
+const { version: BACKEND_VERSION } = JSON.parse(readFileSync(join(BACKEND_DIR, "package.json"), "utf8")) as {
+  version: string;
+};
 
 type RedisClient = {
   set(k: string, v: string, mode: "EX", s: number): Promise<unknown>;
@@ -389,7 +394,7 @@ describe("tắt êm — tiến trình medusa start thật (T-094)", () => {
     });
     for (const r of records) {
       expect(String(r.timestamp)).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
-      expect(r).toMatchObject({ service: "x-shop-backend", version: "0.1.0", env: "development" });
+      expect(r).toMatchObject({ service: "x-shop-backend", version: BACKEND_VERSION, env: "development" });
       expect(typeof r.level).toBe("string");
       expect(typeof r.severity_number).toBe("number");
       expect(typeof r.message).toBe("string");

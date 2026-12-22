@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { MedusaNextFunction, MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
@@ -466,7 +466,12 @@ describe("logger của ứng dụng (medusa-config) + LOG_LEVEL", () => {
     }
     expect(raw).toHaveLength(1);
     expect(raw[0]!.endsWith("\n")).toBe(true);
-    expect(JSON.parse(raw[0]!)).toMatchObject({ service: SERVICE_NAME, version: "0.1.0", env: "production" });
+    // Đọc thẳng package.json, không ghi cứng: release-please tăng `version` ở mỗi bản phát hành.
+    const { version } = JSON.parse(readFileSync(join(__dirname, "../../../../package.json"), "utf8")) as {
+      version: string;
+    };
+    expect(version).toMatch(/^\d+\.\d+\.\d+/);
+    expect(JSON.parse(raw[0]!)).toMatchObject({ service: SERVICE_NAME, version, env: "production" });
   });
 
   it("serviceVersion: package.json xấu/thiếu → biến npm hoặc unknown", () => {
