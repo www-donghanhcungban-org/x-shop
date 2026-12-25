@@ -3,6 +3,13 @@
 Mọi thay đổi đáng chú ý của dự án được ghi ở đây, theo [Keep a Changelog 1.1.0](https://keepachangelog.com/vi/1.1.0/) và
 [Semantic Versioning](https://semver.org/lang/vi/). Chưa có bản phát hành nào; mục `Unreleased` gom thay đổi đang chờ.
 
+## [0.2.1](https://github.com/www-donghanhcungban-org/x-shop/compare/v0.2.0...v0.2.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** test đọc phiên bản từ package.json, vá 6 gói có lỗ hổng ([#67](https://github.com/www-donghanhcungban-org/x-shop/issues/67)) ([385499a](https://github.com/www-donghanhcungban-org/x-shop/commit/385499aa7021099efdb70190aca2fa0dee711108))
+
 ## [0.2.0](https://github.com/www-donghanhcungban-org/x-shop/compare/v0.1.0...v0.2.0) (2026-11-20)
 
 
